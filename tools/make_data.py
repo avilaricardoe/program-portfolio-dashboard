@@ -102,8 +102,52 @@ for i, title in enumerate(RISK_TITLES):
         "status": random.choice(["open", "open", "open", "mitigating"]),
     })
 
+INITIATIVES = [
+    ("Customer self-serve", "O1 KR2: 40 percent of support volume deflected"),
+    ("Churn reduction", "O1 KR1: logo churn under 4 percent"),
+    ("Platform reliability", "O2 KR1: 99.95 percent availability"),
+    ("New market launch", "O3 KR1: first 100 customers in region two"),
+    ("Unit cost down", "O2 KR3: cost per transaction down 20 percent"),
+    ("Partner integrations", "O3 KR2: 12 certified partner integrations"),
+    ("Compliance readiness", "O2 KR2: zero audit findings carried over"),
+]
+
+initiatives = []
+pool = programs[:]
+random.shuffle(pool)
+for i, (name, okr) in enumerate(INITIATIVES):
+    members = [pool[(i * 2) % len(pool)]["id"],
+               pool[(i * 2 + 1) % len(pool)]["id"]]
+    demand = random.randint(8, 18)
+    funded = demand - random.choice([0, 0, 2, 3, 5])
+    initiatives.append({
+        "id": f"n{i+1:02d}",
+        "name": name,
+        "okr": okr,
+        "priority": i + 1,
+        "demand": demand,
+        "funded": funded,
+        "programs": members,
+    })
+
+TIGER_MISSIONS = [
+    ("Falcon", "Unblock the data migration path end to end", 3),
+    ("Mongoose", "Stabilize staging and the release pipeline", 2),
+    ("Osprey", "Close the compliance evidence gap before audit", 6),
+]
+tiger_teams = []
+for name, mission, target_idx in TIGER_MISSIONS:
+    tiger_teams.append({
+        "name": name,
+        "size": random.randint(3, 5),
+        "mission": mission,
+        "deployedTo": initiatives[target_idx]["name"],
+        "until": f"2026-12-{random.randint(15, 31):02d}",
+    })
+
 data = {"asOf": "2026-12-05", "programs": programs, "deps": deps,
-        "risks": risks}
+        "risks": risks, "initiatives": initiatives,
+        "tigerTeams": tiger_teams}
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root, "data.js")
@@ -113,4 +157,5 @@ with open(out, "w", encoding="utf-8") as f:
     json.dump(data, f, indent=2)
     f.write(";\n")
 print(f"wrote {out}: {len(programs)} programs, {len(deps)} deps, "
-      f"{len(risks)} risks")
+      f"{len(risks)} risks, {len(initiatives)} initiatives, "
+      f"{len(tiger_teams)} tiger teams")

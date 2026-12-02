@@ -583,5 +583,114 @@ const DATA = {
       "owner": "Hugo B.",
       "status": "open"
     }
+  ],
+  "initiatives": [
+    {
+      "id": "n01",
+      "name": "Customer self-serve",
+      "okr": "O1 KR2: 40 percent of support volume deflected",
+      "priority": 1,
+      "demand": 8,
+      "funded": 6,
+      "programs": [
+        "p13",
+        "p09"
+      ]
+    },
+    {
+      "id": "n02",
+      "name": "Churn reduction",
+      "okr": "O1 KR1: logo churn under 4 percent",
+      "priority": 2,
+      "demand": 15,
+      "funded": 15,
+      "programs": [
+        "p05",
+        "p16"
+      ]
+    },
+    {
+      "id": "n03",
+      "name": "Platform reliability",
+      "okr": "O2 KR1: 99.95 percent availability",
+      "priority": 3,
+      "demand": 11,
+      "funded": 11,
+      "programs": [
+        "p14",
+        "p06"
+      ]
+    },
+    {
+      "id": "n04",
+      "name": "New market launch",
+      "okr": "O3 KR1: first 100 customers in region two",
+      "priority": 4,
+      "demand": 12,
+      "funded": 12,
+      "programs": [
+        "p10",
+        "p15"
+      ]
+    },
+    {
+      "id": "n05",
+      "name": "Unit cost down",
+      "okr": "O2 KR3: cost per transaction down 20 percent",
+      "priority": 5,
+      "demand": 8,
+      "funded": 8,
+      "programs": [
+        "p02",
+        "p12"
+      ]
+    },
+    {
+      "id": "n06",
+      "name": "Partner integrations",
+      "okr": "O3 KR2: 12 certified partner integrations",
+      "priority": 6,
+      "demand": 12,
+      "funded": 9,
+      "programs": [
+        "p01",
+        "p17"
+      ]
+    },
+    {
+      "id": "n07",
+      "name": "Compliance readiness",
+      "okr": "O2 KR2: zero audit findings carried over",
+      "priority": 7,
+      "demand": 8,
+      "funded": 8,
+      "programs": [
+        "p03",
+        "p04"
+      ]
+    }
+  ],
+  "tigerTeams": [
+    {
+      "name": "Falcon",
+      "size": 4,
+      "mission": "Unblock the data migration path end to end",
+      "deployedTo": "New market launch",
+      "until": "2026-12-23"
+    },
+    {
+      "name": "Mongoose",
+      "size": 5,
+      "mission": "Stabilize staging and the release pipeline",
+      "deployedTo": "Platform reliability",
+      "until": "2026-12-24"
+    },
+    {
+      "name": "Osprey",
+      "size": 5,
+      "mission": "Close the compliance evidence gap before audit",
+      "deployedTo": "Compliance readiness",
+      "until": "2026-12-27"
+    }
   ]
 };

@@ -40,6 +40,117 @@ function kpi(n, label, tone) {
     <div class="l">${label}</div></div>`;
 }
 
+/* ---------- Charts ---------- */
+
+function donutChart() {
+  const order = ["on_track", "at_risk", "off_track"];
+  const colors = { on_track: "#3fb57d", at_risk: "#e0a83a",
+    off_track: "#e05c4f" };
+  const total = DATA.programs.length;
+  const C = 2 * Math.PI * 42;
+  let offset = 0;
+  const segs = order.map((s) => {
+    const n = DATA.programs.filter((p) => p.status === s).length;
+    const len = (n / total) * C;
+    const seg = `<circle r="42" cx="60" cy="60" fill="none"
+      stroke="${colors[s]}" stroke-width="15"
+      stroke-dasharray="${len - 1.5} ${C - len + 1.5}"
+      stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"/>`;
+    offset += len;
+    return seg;
+  }).join("");
+  const legend = order.map((s) => {
+    const n = DATA.programs.filter((p) => p.status === s).length;
+    return `<div><span class="sw" style="background:${colors[s]}"></span>
+      <b>${n}</b> <span class="ln">${STATUS_LABEL[s].toLowerCase()}</span></div>`;
+  }).join("");
+  return `<div class="chart-card"><h3>Status mix</h3>
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 120 120" role="img"
+        aria-label="Program status mix">${segs}
+        <text x="60" y="57" text-anchor="middle" class="donut-n">${total}</text>
+        <text x="60" y="76" text-anchor="middle" class="donut-l">programs</text>
+      </svg>
+      <div class="legend">${legend}</div>
+    </div></div>`;
+}
+
+function demandChart() {
+  const list = [...DATA.initiatives].sort((a, b) => a.priority - b.priority)
+    .slice(0, 5);
+  const max = Math.max(...list.map((i) => i.demand));
+  const rows = list.map((i) => {
+    const gapped = i.funded < i.demand;
+    return `<div class="mini-bar ${gapped ? "gapped" : ""}">
+      <div class="lbl"><b>${i.name}</b>
+        <span>${i.funded} of ${i.demand} funded</span></div>
+      <div class="track">
+        <div class="demand" style="width:${(i.demand / max) * 100}%"></div>
+        <div class="funded" style="width:${(i.funded / max) * 100}%"></div>
+      </div></div>`;
+  }).join("");
+  return `<div class="chart-card"><h3>Demand vs funded, top initiatives</h3>
+    <div class="mini-bars">${rows}</div></div>`;
+}
+
+function trendChart() {
+  const weeks = DATA.programs[0].health.length;
+  const avgs = Array.from({ length: weeks }, (_, w) =>
+    DATA.programs.reduce((s, p) => s + p.health[w], 0) / DATA.programs.length);
+  const w = 260, h = 96, pad = 6;
+  const x = (i) => pad + (i * (w - 2 * pad)) / (weeks - 1);
+  const y = (v) => h - pad - ((v - 30) / 70) * (h - 2 * pad);
+  const pts = avgs.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  const area = `${pts.join(" ")} ${x(weeks - 1)},${h - pad} ${x(0)},${h - pad}`;
+  return `<div class="chart-card"><h3>Portfolio health, 8 weeks</h3>
+    <svg class="trend" viewBox="0 0 ${w} ${h + 14}" role="img"
+      aria-label="Average portfolio health trend">
+      <polygon class="area" points="${area}"/>
+      <polyline class="line" points="${pts.join(" ")}"/>
+      <text class="tick" x="${pad}" y="${h + 11}">8 wks ago</text>
+      <text class="tick" x="${w - pad}" y="${h + 11}"
+        text-anchor="end">now: ${Math.round(avgs[weeks - 1])}</text>
+    </svg></div>`;
+}
+
+function renderCharts() {
+  $("#charts").innerHTML = donutChart() + demandChart() + trendChart();
+}
+
+/* ---------- Demand and tiger teams ---------- */
+
+function renderDemand() {
+  const rows = [...DATA.initiatives]
+    .sort((a, b) => a.priority - b.priority)
+    .map((i) => {
+      const gap = i.demand - i.funded;
+      const names = i.programs.map((p) => byId[p].name).join(", ");
+      return `<div class="init-row">
+        <div class="pri">${i.priority}</div>
+        <div><div class="name">${i.name}</div>
+          <div class="okr">${i.okr}</div>
+          <div class="progs">programs: ${names}</div></div>
+        <div class="bar-cell mini-bar ${gap > 0 ? "gapped" : ""}">
+          <div class="track">
+            <div class="demand" style="width:100%"></div>
+            <div class="funded" style="width:${(i.funded / i.demand) * 100}%"></div>
+          </div></div>
+        <div class="nums">${i.funded} of ${i.demand} eng<br>
+          <span class="gapchip ${gap > 0 ? "gap" : "full"}">
+            ${gap > 0 ? `gap ${gap}` : "fully funded"}</span></div>
+      </div>`;
+    });
+  $("#initiative-list").innerHTML = rows.join("");
+
+  $("#tiger-list").innerHTML = DATA.tigerTeams.map((t) => `
+    <div class="tiger"><h4>${t.name}
+      <span class="size">&middot; ${t.size} engineers</span></h4>
+      <p class="mission">${t.mission}</p>
+      <p class="where">deployed to ${t.deployedTo} &middot;
+        stands down ${t.until}</p>
+    </div>`).join("");
+}
+
 /* ---------- Programs ---------- */
 
 function sparkline(series) {
@@ -191,6 +302,8 @@ function closeDrawer() {
 
 $("#as-of").textContent = DATA.asOf;
 renderKpis();
+renderCharts();
+renderDemand();
 renderPrograms();
 renderAllocation();
 renderDeps();

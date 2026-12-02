@@ -26,6 +26,7 @@
 
 <nav class="tabs" role="tablist" aria-label="Views">
   <button class="tab active" data-tab="programs" role="tab" aria-selected="true">Programs</button>
+  <button class="tab" data-tab="demand" role="tab" aria-selected="false">Demand</button>
   <button class="tab" data-tab="allocation" role="tab" aria-selected="false">Allocation</button>
   <button class="tab" data-tab="deps" role="tab" aria-selected="false">Dependencies</button>
   <button class="tab" data-tab="risks" role="tab" aria-selected="false">Risks</button>
@@ -33,6 +34,7 @@
 
 <main>
   <section id="view-programs" class="view" aria-label="Programs">
+    <div class="charts" id="charts"></div>
     <div class="toolbar">
       <div class="chips" id="status-chips">
         <button class="chip active" data-status="all">All</button>
@@ -43,6 +45,14 @@
       <input id="search" type="search" placeholder="Find a program" aria-label="Find a program">
     </div>
     <div class="grid" id="program-grid"></div>
+  </section>
+
+  <section id="view-demand" class="view hidden" aria-label="Demand">
+    <p class="viewnote">Initiatives ranked by leadership priority, with demanded engineers against funded capacity. The gap is the prioritization conversation: fund it, descope it, or accept the date moving.</p>
+    <div id="initiative-list" class="init-list"></div>
+    <h3 class="subhead">Tiger teams</h3>
+    <p class="viewnote">Small time-boxed squads deployed against the worst gap or blocker. They exist to end, so every one carries a mission and an end date.</p>
+    <div id="tiger-list" class="tiger-list"></div>
   </section>
 
   <section id="view-allocation" class="view hidden" aria-label="Allocation">

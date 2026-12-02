@@ -89,6 +89,101 @@ main { padding: 18px clamp(16px, 4vw, 40px) 30px; }
 .view.hidden { display: none; }
 .viewnote { color: var(--muted); max-width: 70ch; margin: 4px 0 16px; }
 
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.chart-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.chart-card h3 {
+  margin: 0 0 10px; font-size: 0.8rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;
+}
+.donut-wrap { display: flex; align-items: center; gap: 16px; }
+.donut { width: 120px; height: 120px; flex: none; }
+.donut-n { fill: var(--text); font-size: 26px; font-weight: 700;
+  font-family: "IBM Plex Mono", monospace; }
+.donut-l { fill: var(--muted); font-size: 10px; }
+.legend { display: grid; gap: 6px; font-size: 0.85rem; }
+.legend .sw {
+  display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  margin-right: 8px;
+}
+.legend .ln { color: var(--muted); }
+.legend b { font-family: "IBM Plex Mono", monospace; }
+
+.mini-bars { display: grid; gap: 9px; }
+.mini-bar .lbl {
+  display: flex; justify-content: space-between;
+  font-size: 0.78rem; color: var(--muted); margin-bottom: 3px;
+}
+.mini-bar .lbl b { color: var(--text); font-weight: 500; }
+.mini-bar .track {
+  background: var(--panel-2); border-radius: 5px; height: 10px;
+  position: relative; overflow: hidden;
+}
+.mini-bar .demand { position: absolute; inset: 0 auto 0 0;
+  background: var(--line); border-radius: 5px; }
+.mini-bar .funded { position: absolute; inset: 0 auto 0 0;
+  background: var(--accent); border-radius: 5px; }
+.mini-bar.gapped .funded { background: var(--warn); }
+
+.trend { width: 100%; height: 120px; }
+.trend .area { fill: rgba(90, 167, 232, 0.18); }
+.trend .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.trend .tick { fill: var(--muted); font-size: 9px;
+  font-family: "IBM Plex Mono", monospace; }
+
+.subhead { margin: 26px 0 2px; font-size: 1.05rem; }
+
+.init-list { display: grid; gap: 8px; }
+.init-row {
+  display: grid;
+  grid-template-columns: 34px 1fr minmax(160px, 260px) 120px;
+  gap: 14px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px;
+}
+.init-row .pri {
+  font-family: "IBM Plex Mono", monospace; font-weight: 700;
+  color: var(--muted); font-size: 1.05rem; text-align: center;
+}
+.init-row .name { font-weight: 600; }
+.init-row .okr { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.init-row .progs { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+.init-row .nums {
+  text-align: right; font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem; color: var(--muted);
+}
+.gapchip {
+  display: inline-block; margin-top: 4px;
+  font-size: 0.72rem; font-weight: 600; padding: 1px 8px;
+  border-radius: 999px;
+}
+.gapchip.gap { background: #341713; color: var(--bad); }
+.gapchip.full { background: #15301f; color: var(--good); }
+
+.tiger-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.tiger {
+  background: var(--panel); border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 14px;
+}
+.tiger h4 { margin: 0; font-size: 1rem; }
+.tiger .size { color: var(--muted); font-size: 0.8rem; }
+.tiger .mission { margin: 8px 0; font-size: 0.9rem; }
+.tiger .where { color: var(--muted); font-size: 0.8rem; }
+
 .toolbar {
   display: flex; justify-content: space-between; gap: 12px;
   flex-wrap: wrap; margin-bottom: 14px;
@@ -234,6 +329,9 @@ main { padding: 18px clamp(16px, 4vw, 40px) 30px; }
 
 @media (max-width: 640px) {
   .risk-layout { grid-template-columns: 1fr; }
+  .init-row { grid-template-columns: 28px 1fr; }
+  .init-row .bar-cell { grid-column: 1 / -1; }
+  .init-row .nums { grid-column: 1 / -1; text-align: left; }
   .alloc-row { grid-template-columns: 90px 1fr; }
   .alloc-row .nums { grid-column: 2; text-align: left; }
   .top { flex-direction: column; align-items: flex-start; }
