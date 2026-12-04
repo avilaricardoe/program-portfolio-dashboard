@@ -6,9 +6,11 @@ I built the first version of this to run my own portfolio: 17 concurrent program
 
 ## What it answers
 
-A portfolio view earns its place by answering the four questions leadership actually asks, each on its own tab:
+A portfolio view earns its place by answering the questions leadership actually asks, each on its own tab:
 
-- **Programs**: where is everything, in one screen. A status donut, demand-versus-funded bars, the portfolio health trend, then every program with status, phase, trend, and next milestone, troubled ones sorted to the top.
+- **Executive**: the landing view, outcomes first. Status mix, demand against funding, and portfolio health up top, then every initiative against its key result: outcome progress, confidence, epic progress, investment, and the funding gap in one card. Beside the cards sits the decision queue, because a dashboard that only informs is a report; this one names what leadership is being asked to decide.
+- **Delivery**: predictability before speed. Sprint say-do ratio per program against published quartile benchmarks, velocity shown only as a trend, epic progress per initiative, lead time, and escaped defects.
+- **Programs**: where is everything, in one screen. Every program with status, phase, trend, and next milestone, troubled ones sorted to the top.
 - **Demand**: which initiatives are starved. Leadership priorities with their OKRs, demanded engineers against funded capacity, and the gap called out per initiative, because prioritization is the conversation this tab forces. Tiger teams live here too: small time-boxed squads deployed against the worst gap, each with a mission and an end date.
 - **Allocation**: who is stretched. Allocated versus capacity per team, with over-allocation flagged before it becomes a slip.
 - **Dependencies**: what is blocked on whom. Cross-program dependencies with the blocked ones first and the need-by date visible.

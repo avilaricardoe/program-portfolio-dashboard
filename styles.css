@@ -193,6 +193,50 @@ main { padding: 18px clamp(16px, 4vw, 40px) 30px; }
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
 .pie-legend .ln { color: var(--muted); }
 
+.exec-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+  gap: 24px;
+}
+.exec-cards { display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.exec-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px; min-width: 0;
+}
+.exec-card .row1 { display: flex; justify-content: space-between;
+  gap: 8px; align-items: baseline; }
+.exec-card h4 { margin: 0; font-size: 0.98rem; }
+.exec-card .okr { color: var(--muted); font-size: 0.78rem; margin: 3px 0 10px; }
+.kr-bar { background: var(--panel-2); border-radius: 6px; height: 12px;
+  position: relative; overflow: hidden; }
+.kr-bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px;
+  background: var(--accent); }
+.exec-card.at_risk .kr-bar .fill { background: var(--warn); }
+.exec-card.off_track .kr-bar .fill { background: var(--bad); }
+.kr-line { display: flex; justify-content: space-between;
+  font-size: 0.78rem; color: var(--muted); margin: 4px 0 10px; }
+.kr-line b { color: var(--text);
+  font-family: "IBM Plex Mono", monospace; }
+.exec-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.exec-meta span {
+  font-size: 0.72rem; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px;
+}
+.exec-meta span.hot { color: var(--bad); border-color: var(--bad); }
+
+.decision-list { display: grid; gap: 8px; }
+.decision {
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--warn);
+  border-radius: 8px; padding: 11px 13px; font-size: 0.88rem;
+}
+.decision .kind { color: var(--muted); font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.06em; display: block;
+  margin-bottom: 3px; }
+
+.bench { color: var(--muted); font-size: 0.75rem; margin-top: 8px; }
+
 .tablewrap { overflow-x: auto; border: 1px solid var(--line);
   border-radius: var(--radius); background: var(--panel); }
 #data-table { border-collapse: collapse; width: 100%; min-width: 860px;
@@ -398,6 +442,9 @@ main { padding: 18px clamp(16px, 4vw, 40px) 30px; }
 }
 .foot a { color: var(--accent); text-decoration: none; }
 
+@media (max-width: 900px) {
+  .exec-layout { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
   .risk-layout { grid-template-columns: 1fr; }
   .init-row { grid-template-columns: 28px 1fr; }

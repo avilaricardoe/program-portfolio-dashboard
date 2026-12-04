@@ -264,6 +264,136 @@ function renderRisks() {
   $("#risk-list").innerHTML = rows.join("");
 }
 
+/* ---------- Executive ---------- */
+
+function renderExec() {
+  const cards = [...DATA.initiatives]
+    .sort((a, b) => a.priority - b.priority)
+    .map((i) => {
+      const gap = i.demand - i.funded;
+      const invest = i.programs.reduce(
+        (s, pid) => s + byId[pid].budgetK, 0);
+      return `<div class="exec-card ${i.confidence}">
+        <div class="row1"><h4>${i.priority}. ${i.name}</h4>
+          <span class="badge ${i.confidence}">
+            ${STATUS_LABEL[i.confidence]}</span></div>
+        <div class="okr">${i.okr}</div>
+        <div class="kr-bar"><div class="fill"
+          style="width:${i.krProgress}%"></div></div>
+        <div class="kr-line"><span>key result progress</span>
+          <b>${i.krProgress}%</b></div>
+        <div class="exec-meta">
+          <span>epics ${i.epicsDone} of ${i.epicsTotal}</span>
+          <span>${i.funded} of ${i.demand} eng${gap ? "" : " funded"}</span>
+          <span>$${invest}K</span>
+          ${gap ? `<span class="hot">gap ${gap} eng</span>` : ""}
+          ${i.scopeChangePct ? `<span>scope +${i.scopeChangePct}%</span>` : ""}
+        </div></div>`;
+    });
+  $("#exec-cards").innerHTML = cards.join("");
+
+  const decisions = [];
+  [...DATA.initiatives]
+    .filter((i) => i.funded < i.demand)
+    .sort((a, b) => a.priority - b.priority)
+    .forEach((i) => decisions.push(["Funding",
+      `${i.name} is short ${i.demand - i.funded} engineers against a ` +
+      `priority ${i.priority} key result. Fund it, descope it, or move ` +
+      `the date.`]));
+  const over = DATA.programs.filter((p) => p.allocated > p.capacity);
+  if (over.length) decisions.push(["Staffing",
+    `${over.length} programs run over planned capacity. Approve the ` +
+    `higher baseline or rebalance before it becomes attrition.`]);
+  const blocked = DATA.deps.filter((d) => d.status === "blocked");
+  if (blocked.length) decisions.push(["Escalation",
+    `${blocked.length} cross-program dependencies are blocked. The ` +
+    `oldest need-by date is ` +
+    `${blocked.map((d) => d.needBy).sort()[0]}.`]);
+  const hot = DATA.risks.filter(
+    (r) => r.severity * r.likelihood >= 15 && r.status === "open");
+  if (hot.length) decisions.push(["Risk",
+    `${hot.length} risks sit at score 15 or higher. Accept each in ` +
+    `writing or fund its mitigation.`]);
+  $("#decision-list").innerHTML = decisions.slice(0, 5).map(
+    ([kind, text]) => `<div class="decision">
+      <span class="kind">${kind}</span>${text}</div>`).join("");
+}
+
+/* ---------- Delivery ---------- */
+
+function renderDelivery() {
+  const progs = [...DATA.programs].sort((a, b) => b.sayDo - a.sayDo);
+  const sayDoRows = progs.map((p) => `<div class="hbar mini-bar">
+    <div class="lbl"><b>${p.name}</b><span>${p.sayDo}%</span></div>
+    <div class="track"><div class="funded" style="width:${p.sayDo}%;
+      background:${p.sayDo >= 68 ? "var(--good)" : p.sayDo >= 44
+        ? "var(--warn)" : "var(--bad)"}"></div></div></div>`);
+  $("#del-saydo").innerHTML = `<div class="hbar-list">
+    ${sayDoRows.join("")}</div>
+    <p class="bench">Share of committed sprint work delivered. Published
+    benchmarks put top-quartile teams above 68 percent and the bottom
+    quartile below 44.</p>`;
+
+  const weeks = 6;
+  const totals = Array.from({ length: weeks }, (_, w) =>
+    DATA.programs.reduce((s, p) => s + p.velocity[w], 0));
+  const W = 420, H = 120, pad = 8;
+  const min = Math.min(...totals), max = Math.max(...totals);
+  const x = (i) => pad + (i * (W - 2 * pad)) / (weeks - 1);
+  const y = (v) => H - pad - ((v - min * 0.9) /
+    (max - min * 0.9)) * (H - 2 * pad);
+  const pts = totals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  $("#del-velocity").innerHTML = `<svg class="trend"
+    viewBox="0 0 ${W} ${H + 16}" role="img"
+    aria-label="Portfolio velocity trend">
+    <polygon class="area" points="${pts.join(" ")}
+      ${x(weeks - 1)},${H - pad} ${x(0)},${H - pad}"/>
+    <polyline class="line" points="${pts.join(" ")}"/>
+    <text class="tick" x="${pad}" y="${H + 12}">6 sprints ago</text>
+    <text class="tick" x="${W - pad}" y="${H + 12}" text-anchor="end">
+      latest: ${totals[weeks - 1]} pts</text></svg>
+    <p class="bench">Portfolio story points per sprint. The trend and its
+    stability matter; the absolute number compares nothing.</p>`;
+
+  const epicRows = [...DATA.initiatives]
+    .sort((a, b) => a.priority - b.priority)
+    .map((i) => {
+      const pct = Math.round((i.epicsDone / i.epicsTotal) * 100);
+      return `<div class="hbar mini-bar">
+        <div class="lbl"><b>${i.name}</b>
+          <span>${i.epicsDone} of ${i.epicsTotal} epics</span></div>
+        <div class="track"><div class="demand" style="width:100%"></div>
+          <div class="funded" style="width:${pct}%"></div></div></div>`;
+    });
+  $("#del-epics").innerHTML = `<div class="hbar-list">
+    ${epicRows.join("")}</div>
+    <p class="bench">Done epics under each initiative. Scope change since
+    baseline shows on the Executive cards.</p>`;
+
+  const worstLead = [...DATA.programs]
+    .sort((a, b) => b.leadTimeDays - a.leadTimeDays).slice(0, 5);
+  const worstDefects = [...DATA.programs]
+    .sort((a, b) => b.escapedDefects - a.escapedDefects).slice(0, 5);
+  $("#del-quality").innerHTML = `
+    <div class="hbar-list">
+      <div class="lbl"><b>Longest lead time, idea to live</b></div>
+      ${worstLead.map((p) => `<div class="hbar mini-bar">
+        <div class="lbl"><b>${p.name}</b><span>${p.leadTimeDays} days</span></div>
+        <div class="track"><div class="funded"
+          style="width:${(p.leadTimeDays / worstLead[0].leadTimeDays) * 100}%;
+          background:var(--accent)"></div></div></div>`).join("")}
+      <div class="lbl" style="margin-top:10px">
+        <b>Escaped defects, last quarter</b></div>
+      ${worstDefects.map((p) => `<div class="hbar mini-bar">
+        <div class="lbl"><b>${p.name}</b><span>${p.escapedDefects}</span></div>
+        <div class="track"><div class="funded"
+          style="width:${worstDefects[0].escapedDefects ?
+            (p.escapedDefects / worstDefects[0].escapedDefects) * 100 : 0}%;
+          background:${p.escapedDefects >= 5 ? "var(--bad)" : "var(--warn)"}">
+        </div></div></div>`).join("")}
+    </div>`;
+}
+
 /* ---------- Operations ---------- */
 
 const DAY = 86400000;
@@ -561,6 +691,8 @@ function closeDrawer() {
 $("#as-of").textContent = DATA.asOf;
 renderKpis();
 renderCharts();
+renderExec();
+renderDelivery();
 renderDemand();
 renderPrograms();
 renderOps();

@@ -90,6 +90,13 @@ for i, name in enumerate(NAMES):
         "spentK": spent,
         "actionsOpen": random.randint(2, 14),
         "actionsPending": random.randint(1, 8),
+        "velocity": [random.randint(18, 46) for _ in range(6)],
+        "sayDo": random.randint(
+            70, 95) if status == "on_track" else random.randint(
+            55, 78) if status == "at_risk" else random.randint(35, 58),
+        "leadTimeDays": random.randint(9, 38),
+        "escapedDefects": random.randint(
+            0, 3) if status == "on_track" else random.randint(2, 9),
     })
 
 deps = []
@@ -137,6 +144,11 @@ for i, (name, okr) in enumerate(INITIATIVES):
                pool[(i * 2 + 1) % len(pool)]["id"]]
     demand = random.randint(8, 18)
     funded = demand - random.choice([0, 0, 2, 3, 5])
+    epics_total = random.randint(6, 16)
+    epics_done = random.randint(1, epics_total - 1)
+    kr = random.randint(15, 85)
+    confidence = ("on_track" if kr >= 55 and funded == demand
+                  else "off_track" if kr < 30 else "at_risk")
     initiatives.append({
         "id": f"n{i+1:02d}",
         "name": name,
@@ -145,6 +157,11 @@ for i, (name, okr) in enumerate(INITIATIVES):
         "demand": demand,
         "funded": funded,
         "programs": members,
+        "krProgress": kr,
+        "confidence": confidence,
+        "epicsDone": epics_done,
+        "epicsTotal": epics_total,
+        "scopeChangePct": random.choice([0, 0, 4, 7, 12, 18]),
     })
 
 TIGER_MISSIONS = [
