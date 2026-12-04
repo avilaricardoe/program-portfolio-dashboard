@@ -6,582 +6,684 @@ const DATA = {
       "id": "p01",
       "name": "Atlas",
       "owner": "Iris C.",
-      "phase": "Discovery",
+      "phase": "Closeout",
       "status": "on_track",
       "health": [
-        84,
-        81,
-        79,
+        78,
+        83,
+        78,
         86,
-        88,
         89,
-        93,
-        94
+        83,
+        82,
+        83
       ],
       "capacity": 6,
       "allocated": 6,
-      "milestone": "Data migration dry run",
-      "milestoneDue": "2026-12-18"
+      "milestone": "Beta cohort live",
+      "milestoneDue": "2026-12-24",
+      "start": "2026-11-02",
+      "end": "2027-01-27",
+      "budgetK": 351,
+      "spentK": 149,
+      "actionsOpen": 9,
+      "actionsPending": 3
     },
     {
       "id": "p02",
       "name": "Beacon",
-      "owner": "Priya K.",
-      "phase": "Pilot",
+      "owner": "Felix O.",
+      "phase": "Discovery",
       "status": "at_risk",
       "health": [
-        70,
-        68,
-        67,
-        68,
-        68,
-        61,
-        65,
-        69
+        75,
+        73,
+        74,
+        63,
+        62,
+        58,
+        54,
+        58
       ],
-      "capacity": 7,
-      "allocated": 6,
-      "milestone": "Cutover rehearsal",
-      "milestoneDue": "2026-12-24"
+      "capacity": 6,
+      "allocated": 7,
+      "milestone": "Data migration dry run",
+      "milestoneDue": "2026-12-15",
+      "start": "2026-09-01",
+      "end": "2026-12-12",
+      "budgetK": 735,
+      "spentK": 276,
+      "actionsOpen": 10,
+      "actionsPending": 6
     },
     {
       "id": "p03",
       "name": "Cedar",
-      "owner": "Grace L.",
-      "phase": "Pilot",
+      "owner": "Iris C.",
+      "phase": "Closeout",
       "status": "at_risk",
       "health": [
-        72,
-        74,
-        74,
-        68,
-        59,
+        67,
+        69,
+        64,
         61,
-        59,
-        63
+        60,
+        56,
+        56,
+        53
       ],
-      "capacity": 5,
-      "allocated": 4,
-      "milestone": "Vendor contract signed",
-      "milestoneDue": "2026-12-20"
+      "capacity": 3,
+      "allocated": 3,
+      "milestone": "Pricing sign-off",
+      "milestoneDue": "2026-12-26",
+      "start": "2026-07-26",
+      "end": "2026-09-07",
+      "budgetK": 768,
+      "spentK": 587,
+      "actionsOpen": 14,
+      "actionsPending": 5
     },
     {
       "id": "p04",
       "name": "Dune",
-      "owner": "Iris C.",
-      "phase": "Build",
+      "owner": "Hugo B.",
+      "phase": "Discovery",
       "status": "on_track",
       "health": [
-        82,
-        82,
         77,
         78,
         75,
-        85,
-        83,
-        81
+        84,
+        89,
+        89,
+        81,
+        86
       ],
-      "capacity": 4,
-      "allocated": 3,
+      "capacity": 5,
+      "allocated": 4,
       "milestone": "Pricing sign-off",
-      "milestoneDue": "2026-12-25"
+      "milestoneDue": "2026-12-24",
+      "start": "2026-07-25",
+      "end": "2026-09-01",
+      "budgetK": 628,
+      "spentK": 454,
+      "actionsOpen": 12,
+      "actionsPending": 3
     },
     {
       "id": "p05",
       "name": "Echo",
       "owner": "Marcus T.",
-      "phase": "Pilot",
+      "phase": "Discovery",
       "status": "on_track",
       "health": [
-        80,
-        81,
-        78,
-        80,
-        77,
-        82,
-        86,
-        92
+        73,
+        79,
+        79,
+        87,
+        85,
+        91,
+        88,
+        81
       ],
-      "capacity": 7,
-      "allocated": 8,
-      "milestone": "GA launch",
-      "milestoneDue": "2026-12-18"
+      "capacity": 6,
+      "allocated": 6,
+      "milestone": "Security review done",
+      "milestoneDue": "2026-12-21",
+      "start": "2026-11-27",
+      "end": "2027-02-06",
+      "budgetK": 350,
+      "spentK": 297,
+      "actionsOpen": 3,
+      "actionsPending": 5
     },
     {
       "id": "p06",
       "name": "Flint",
-      "owner": "Felix O.",
-      "phase": "Discovery",
+      "owner": "Elena V.",
+      "phase": "Build",
       "status": "on_track",
       "health": [
+        84,
+        88,
+        83,
         89,
         86,
-        87,
-        90,
-        82,
-        88,
-        84,
-        82
+        80,
+        86,
+        87
       ],
-      "capacity": 3,
-      "allocated": 2,
-      "milestone": "GA launch",
-      "milestoneDue": "2026-12-10"
+      "capacity": 5,
+      "allocated": 7,
+      "milestone": "Pricing sign-off",
+      "milestoneDue": "2026-12-20",
+      "start": "2026-10-16",
+      "end": "2026-12-18",
+      "budgetK": 237,
+      "spentK": 147,
+      "actionsOpen": 9,
+      "actionsPending": 4
     },
     {
       "id": "p07",
       "name": "Garnet",
-      "owner": "Theo N.",
-      "phase": "Closeout",
+      "owner": "Elena V.",
+      "phase": "Scale",
       "status": "on_track",
       "health": [
-        90,
-        84,
-        84,
+        79,
+        80,
+        85,
+        79,
         86,
-        90,
-        91,
         89,
-        84
+        90,
+        90
       ],
-      "capacity": 6,
-      "allocated": 5,
-      "milestone": "Data migration dry run",
-      "milestoneDue": "2026-12-16"
+      "capacity": 7,
+      "allocated": 7,
+      "milestone": "Cutover rehearsal",
+      "milestoneDue": "2026-12-09",
+      "start": "2026-11-21",
+      "end": "2027-02-03",
+      "budgetK": 620,
+      "spentK": 450,
+      "actionsOpen": 7,
+      "actionsPending": 3
     },
     {
       "id": "p08",
       "name": "Harbor",
-      "owner": "Priya K.",
-      "phase": "Build",
+      "owner": "Felix O.",
+      "phase": "Scale",
       "status": "on_track",
       "health": [
-        78,
-        78,
-        87,
+        82,
         85,
-        91,
-        88,
-        81,
-        78
+        80,
+        84,
+        78,
+        78,
+        83,
+        89
       ],
-      "capacity": 4,
-      "allocated": 6,
-      "milestone": "Cutover rehearsal",
-      "milestoneDue": "2026-12-10"
+      "capacity": 7,
+      "allocated": 7,
+      "milestone": "Exec readout",
+      "milestoneDue": "2026-12-13",
+      "start": "2026-11-11",
+      "end": "2027-02-06",
+      "budgetK": 366,
+      "spentK": 184,
+      "actionsOpen": 9,
+      "actionsPending": 8
     },
     {
       "id": "p09",
       "name": "Indigo",
-      "owner": "Grace L.",
-      "phase": "Scale",
+      "owner": "Noor A.",
+      "phase": "Build",
       "status": "at_risk",
       "health": [
-        70,
-        61,
-        63,
-        66,
-        61,
-        58,
+        68,
+        64,
+        69,
+        65,
         60,
-        58
+        54,
+        54,
+        51
       ],
-      "capacity": 5,
-      "allocated": 5,
-      "milestone": "Pricing sign-off",
-      "milestoneDue": "2026-12-13"
+      "capacity": 6,
+      "allocated": 7,
+      "milestone": "Exec readout",
+      "milestoneDue": "2026-12-29",
+      "start": "2026-08-18",
+      "end": "2026-11-16",
+      "budgetK": 613,
+      "spentK": 218,
+      "actionsOpen": 13,
+      "actionsPending": 1
     },
     {
       "id": "p10",
       "name": "Juniper",
-      "owner": "Hugo B.",
-      "phase": "Closeout",
+      "owner": "Priya K.",
+      "phase": "Discovery",
       "status": "on_track",
       "health": [
-        84,
-        81,
-        85,
-        85,
-        87,
+        86,
+        92,
+        86,
         90,
-        89,
+        82,
+        83,
+        90,
         83
       ],
-      "capacity": 5,
-      "allocated": 4,
-      "milestone": "Integration tests green",
-      "milestoneDue": "2026-12-14"
+      "capacity": 3,
+      "allocated": 2,
+      "milestone": "Cutover rehearsal",
+      "milestoneDue": "2026-12-09",
+      "start": "2026-10-23",
+      "end": "2027-03-10",
+      "budgetK": 776,
+      "spentK": 351,
+      "actionsOpen": 13,
+      "actionsPending": 1
     },
     {
       "id": "p11",
       "name": "Kite",
-      "owner": "Felix O.",
-      "phase": "Build",
+      "owner": "Grace L.",
+      "phase": "Scale",
       "status": "on_track",
       "health": [
-        85,
-        79,
+        77,
         86,
-        89,
-        90,
-        91,
-        89,
-        81
+        85,
+        80,
+        88,
+        92,
+        95,
+        86
       ],
       "capacity": 4,
-      "allocated": 4,
-      "milestone": "Pilot retro",
-      "milestoneDue": "2026-12-26"
+      "allocated": 5,
+      "milestone": "GA launch",
+      "milestoneDue": "2026-12-18",
+      "start": "2026-09-09",
+      "end": "2026-12-12",
+      "budgetK": 706,
+      "spentK": 452,
+      "actionsOpen": 7,
+      "actionsPending": 2
     },
     {
       "id": "p12",
       "name": "Lumen",
-      "owner": "Elena V.",
-      "phase": "Closeout",
+      "owner": "Priya K.",
+      "phase": "Scale",
       "status": "off_track",
       "health": [
-        63,
-        49,
-        50,
+        68,
+        53,
+        48,
         42,
-        38,
-        37,
+        36,
+        32,
         35,
-        36
+        41
       ],
-      "capacity": 4,
+      "capacity": 5,
       "allocated": 5,
       "milestone": "Pricing sign-off",
-      "milestoneDue": "2026-12-10"
+      "milestoneDue": "2026-12-12",
+      "start": "2026-11-27",
+      "end": "2027-01-16",
+      "budgetK": 440,
+      "spentK": 289,
+      "actionsOpen": 14,
+      "actionsPending": 5
     },
     {
       "id": "p13",
       "name": "Mesa",
-      "owner": "Iris C.",
-      "phase": "Discovery",
+      "owner": "Marcus T.",
+      "phase": "Closeout",
       "status": "on_track",
       "health": [
-        82,
-        88,
-        89,
-        94,
+        74,
+        81,
+        84,
+        84,
+        85,
+        91,
         87,
-        87,
-        87,
-        88
+        86
       ],
-      "capacity": 7,
-      "allocated": 6,
-      "milestone": "Exec readout",
-      "milestoneDue": "2026-12-12"
+      "capacity": 3,
+      "allocated": 3,
+      "milestone": "Beta cohort live",
+      "milestoneDue": "2026-12-27",
+      "start": "2026-10-17",
+      "end": "2027-03-13",
+      "budgetK": 685,
+      "spentK": 447,
+      "actionsOpen": 5,
+      "actionsPending": 3
     },
     {
       "id": "p14",
       "name": "Nimbus",
-      "owner": "Hugo B.",
-      "phase": "Scale",
+      "owner": "Marcus T.",
+      "phase": "Pilot",
       "status": "on_track",
       "health": [
-        73,
-        75,
-        75,
-        72,
-        78,
-        79,
-        87,
-        85
+        81,
+        80,
+        84,
+        81,
+        82,
+        77,
+        84,
+        79
       ],
-      "capacity": 7,
-      "allocated": 8,
-      "milestone": "Data migration dry run",
-      "milestoneDue": "2026-12-09"
+      "capacity": 4,
+      "allocated": 4,
+      "milestone": "Pilot retro",
+      "milestoneDue": "2026-12-23",
+      "start": "2026-10-18",
+      "end": "2026-12-18",
+      "budgetK": 603,
+      "spentK": 437,
+      "actionsOpen": 3,
+      "actionsPending": 7
     },
     {
       "id": "p15",
       "name": "Onyx",
-      "owner": "Iris C.",
-      "phase": "Discovery",
+      "owner": "Felix O.",
+      "phase": "Scale",
       "status": "at_risk",
       "health": [
-        62,
+        69,
         62,
         66,
         62,
-        64,
+        59,
         60,
-        66,
-        59
+        59,
+        62
       ],
-      "capacity": 5,
+      "capacity": 3,
       "allocated": 4,
-      "milestone": "Vendor contract signed",
-      "milestoneDue": "2026-12-22"
+      "milestone": "Exec readout",
+      "milestoneDue": "2026-12-28",
+      "start": "2026-10-08",
+      "end": "2026-12-03",
+      "budgetK": 453,
+      "spentK": 175,
+      "actionsOpen": 4,
+      "actionsPending": 7
     },
     {
       "id": "p16",
       "name": "Pike",
-      "owner": "Dana R.",
+      "owner": "Grace L.",
       "phase": "Scale",
       "status": "at_risk",
       "health": [
-        68,
-        59,
+        67,
+        62,
+        62,
         65,
-        65,
-        57,
-        55,
+        60,
         59,
-        57
+        53,
+        50
       ],
-      "capacity": 7,
-      "allocated": 7,
-      "milestone": "GA launch",
-      "milestoneDue": "2026-12-19"
+      "capacity": 3,
+      "allocated": 5,
+      "milestone": "Pricing sign-off",
+      "milestoneDue": "2026-12-26",
+      "start": "2026-09-08",
+      "end": "2026-11-07",
+      "budgetK": 707,
+      "spentK": 554,
+      "actionsOpen": 2,
+      "actionsPending": 6
     },
     {
       "id": "p17",
       "name": "Quarry",
-      "owner": "Theo N.",
+      "owner": "Marcus T.",
       "phase": "Scale",
       "status": "off_track",
       "health": [
-        60,
-        53,
-        53,
-        45,
-        37,
+        59,
+        47,
         42,
         45,
-        47
+        46,
+        39,
+        35,
+        41
       ],
-      "capacity": 5,
+      "capacity": 6,
       "allocated": 6,
-      "milestone": "Vendor contract signed",
-      "milestoneDue": "2026-12-28"
+      "milestone": "Cutover rehearsal",
+      "milestoneDue": "2026-12-10",
+      "start": "2026-10-20",
+      "end": "2026-12-23",
+      "budgetK": 459,
+      "spentK": 264,
+      "actionsOpen": 9,
+      "actionsPending": 4
     }
   ],
   "deps": [
     {
       "id": "d01",
-      "from": "p10",
-      "to": "p11",
+      "from": "p12",
+      "to": "p05",
+      "what": "Infra capacity approval",
+      "status": "blocked",
+      "needBy": "2026-12-24"
+    },
+    {
+      "id": "d02",
+      "from": "p03",
+      "to": "p05",
+      "what": "Mobile release train slot",
+      "status": "ok",
+      "needBy": "2026-12-22"
+    },
+    {
+      "id": "d03",
+      "from": "p08",
+      "to": "p13",
       "what": "Reporting warehouse tables",
+      "status": "ok",
+      "needBy": "2026-12-17"
+    },
+    {
+      "id": "d04",
+      "from": "p11",
+      "to": "p13",
+      "what": "Design system tokens",
+      "status": "blocked",
+      "needBy": "2026-12-25"
+    },
+    {
+      "id": "d05",
+      "from": "p01",
+      "to": "p16",
+      "what": "Infra capacity approval",
+      "status": "ok",
+      "needBy": "2026-12-13"
+    },
+    {
+      "id": "d06",
+      "from": "p06",
+      "to": "p16",
+      "what": "Infra capacity approval",
       "status": "ok",
       "needBy": "2026-12-14"
     },
     {
-      "id": "d02",
-      "from": "p08",
-      "to": "p16",
-      "what": "Infra capacity approval",
-      "status": "blocked",
+      "id": "d07",
+      "from": "p07",
+      "to": "p06",
+      "what": "Auth service upgrade",
+      "status": "ok",
       "needBy": "2026-12-13"
     },
     {
-      "id": "d03",
-      "from": "p09",
-      "to": "p08",
-      "what": "Mobile release train slot",
-      "status": "ok",
-      "needBy": "2026-12-19"
-    },
-    {
-      "id": "d04",
-      "from": "p07",
-      "to": "p16",
-      "what": "Billing API v2",
-      "status": "ok",
-      "needBy": "2026-12-26"
-    },
-    {
-      "id": "d05",
-      "from": "p05",
-      "to": "p10",
-      "what": "Infra capacity approval",
-      "status": "ok",
-      "needBy": "2026-12-26"
-    },
-    {
-      "id": "d06",
-      "from": "p13",
-      "to": "p05",
-      "what": "Design system tokens",
-      "status": "at_risk",
-      "needBy": "2026-12-15"
-    },
-    {
-      "id": "d07",
-      "from": "p11",
-      "to": "p16",
-      "what": "Notification service",
-      "status": "blocked",
-      "needBy": "2026-12-23"
-    },
-    {
       "id": "d08",
-      "from": "p03",
-      "to": "p08",
-      "what": "Design system tokens",
+      "from": "p10",
+      "to": "p15",
+      "what": "Notification service",
       "status": "ok",
-      "needBy": "2026-12-17"
+      "needBy": "2026-12-29"
     },
     {
       "id": "d09",
-      "from": "p14",
-      "to": "p11",
-      "what": "Infra capacity approval",
+      "from": "p09",
+      "to": "p10",
+      "what": "Notification service",
       "status": "at_risk",
-      "needBy": "2026-12-26"
+      "needBy": "2026-12-28"
     },
     {
       "id": "d10",
-      "from": "p05",
-      "to": "p10",
-      "what": "Infra capacity approval",
-      "status": "blocked",
-      "needBy": "2026-12-18"
+      "from": "p02",
+      "to": "p01",
+      "what": "Notification service",
+      "status": "at_risk",
+      "needBy": "2026-12-27"
     },
     {
       "id": "d11",
-      "from": "p17",
-      "to": "p07",
-      "what": "Shared data pipeline",
+      "from": "p03",
+      "to": "p02",
+      "what": "Reporting warehouse tables",
       "status": "ok",
-      "needBy": "2026-12-20"
+      "needBy": "2026-12-25"
     },
     {
       "id": "d12",
-      "from": "p16",
-      "to": "p03",
-      "what": "Mobile release train slot",
+      "from": "p07",
+      "to": "p04",
+      "what": "Reporting warehouse tables",
       "status": "ok",
-      "needBy": "2026-12-17"
+      "needBy": "2026-12-25"
     },
     {
       "id": "d13",
-      "from": "p06",
-      "to": "p03",
-      "what": "Shared data pipeline",
+      "from": "p15",
+      "to": "p11",
+      "what": "Infra capacity approval",
       "status": "blocked",
-      "needBy": "2026-12-19"
+      "needBy": "2026-12-21"
     },
     {
       "id": "d14",
-      "from": "p11",
-      "to": "p15",
-      "what": "Design system tokens",
-      "status": "ok",
-      "needBy": "2026-12-18"
+      "from": "p08",
+      "to": "p01",
+      "what": "Shared data pipeline",
+      "status": "at_risk",
+      "needBy": "2026-12-21"
     }
   ],
   "risks": [
     {
       "id": "r01",
-      "program": "p10",
+      "program": "p17",
       "title": "Key vendor slipping on API dates",
-      "severity": 5,
-      "likelihood": 3,
-      "owner": "Theo N.",
+      "severity": 3,
+      "likelihood": 4,
+      "owner": "Priya K.",
       "status": "open"
     },
     {
       "id": "r02",
-      "program": "p14",
+      "program": "p02",
       "title": "Single engineer owns the migration",
-      "severity": 2,
-      "likelihood": 3,
-      "owner": "Elena V.",
+      "severity": 5,
+      "likelihood": 1,
+      "owner": "Hugo B.",
       "status": "open"
     },
     {
       "id": "r03",
       "program": "p07",
       "title": "Compliance review not yet scheduled",
-      "severity": 4,
-      "likelihood": 4,
-      "owner": "Grace L.",
+      "severity": 5,
+      "likelihood": 1,
+      "owner": "Noor A.",
       "status": "open"
     },
     {
       "id": "r04",
-      "program": "p03",
+      "program": "p04",
       "title": "Load tests behind schedule",
-      "severity": 4,
-      "likelihood": 4,
-      "owner": "Elena V.",
+      "severity": 2,
+      "likelihood": 2,
+      "owner": "Hugo B.",
       "status": "open"
     },
     {
       "id": "r05",
-      "program": "p01",
+      "program": "p10",
       "title": "Third-party contract renewal unsigned",
-      "severity": 2,
-      "likelihood": 5,
+      "severity": 4,
+      "likelihood": 3,
       "owner": "Theo N.",
       "status": "open"
     },
     {
       "id": "r06",
-      "program": "p12",
+      "program": "p01",
       "title": "Staging environment unstable",
       "severity": 5,
-      "likelihood": 4,
+      "likelihood": 1,
       "owner": "Grace L.",
       "status": "open"
     },
     {
       "id": "r07",
-      "program": "p10",
+      "program": "p15",
       "title": "Scope growing past the baseline",
-      "severity": 5,
-      "likelihood": 2,
-      "owner": "Grace L.",
+      "severity": 2,
+      "likelihood": 3,
+      "owner": "Iris C.",
       "status": "open"
     },
     {
       "id": "r08",
-      "program": "p07",
+      "program": "p15",
       "title": "Partner team reorg mid-flight",
-      "severity": 3,
-      "likelihood": 3,
-      "owner": "Elena V.",
-      "status": "open"
+      "severity": 2,
+      "likelihood": 4,
+      "owner": "Priya K.",
+      "status": "mitigating"
     },
     {
       "id": "r09",
-      "program": "p13",
+      "program": "p10",
       "title": "Data quality worse than assumed",
       "severity": 2,
-      "likelihood": 4,
-      "owner": "Elena V.",
+      "likelihood": 5,
+      "owner": "Marcus T.",
       "status": "open"
     },
     {
       "id": "r10",
-      "program": "p17",
+      "program": "p11",
       "title": "Budget burn ahead of plan",
-      "severity": 3,
-      "likelihood": 5,
-      "owner": "Hugo B.",
-      "status": "mitigating"
+      "severity": 2,
+      "likelihood": 2,
+      "owner": "Theo N.",
+      "status": "open"
     },
     {
       "id": "r11",
-      "program": "p03",
+      "program": "p10",
       "title": "Launch window collides with freeze",
-      "severity": 3,
-      "likelihood": 2,
-      "owner": "Grace L.",
+      "severity": 5,
+      "likelihood": 1,
+      "owner": "Priya K.",
       "status": "mitigating"
     },
     {
       "id": "r12",
-      "program": "p08",
+      "program": "p02",
       "title": "Hiring for the team is late",
       "severity": 5,
-      "likelihood": 4,
-      "owner": "Hugo B.",
-      "status": "open"
+      "likelihood": 5,
+      "owner": "Grace L.",
+      "status": "mitigating"
     }
   ],
   "initiatives": [
@@ -590,11 +692,11 @@ const DATA = {
       "name": "Customer self-serve",
       "okr": "O1 KR2: 40 percent of support volume deflected",
       "priority": 1,
-      "demand": 8,
-      "funded": 6,
+      "demand": 17,
+      "funded": 17,
       "programs": [
-        "p13",
-        "p09"
+        "p05",
+        "p01"
       ]
     },
     {
@@ -602,11 +704,11 @@ const DATA = {
       "name": "Churn reduction",
       "okr": "O1 KR1: logo churn under 4 percent",
       "priority": 2,
-      "demand": 15,
-      "funded": 15,
+      "demand": 11,
+      "funded": 6,
       "programs": [
-        "p05",
-        "p16"
+        "p16",
+        "p14"
       ]
     },
     {
@@ -614,11 +716,11 @@ const DATA = {
       "name": "Platform reliability",
       "okr": "O2 KR1: 99.95 percent availability",
       "priority": 3,
-      "demand": 11,
-      "funded": 11,
+      "demand": 15,
+      "funded": 15,
       "programs": [
-        "p14",
-        "p06"
+        "p11",
+        "p02"
       ]
     },
     {
@@ -626,11 +728,11 @@ const DATA = {
       "name": "New market launch",
       "okr": "O3 KR1: first 100 customers in region two",
       "priority": 4,
-      "demand": 12,
+      "demand": 15,
       "funded": 12,
       "programs": [
-        "p10",
-        "p15"
+        "p13",
+        "p06"
       ]
     },
     {
@@ -638,11 +740,11 @@ const DATA = {
       "name": "Unit cost down",
       "okr": "O2 KR3: cost per transaction down 20 percent",
       "priority": 5,
-      "demand": 8,
-      "funded": 8,
+      "demand": 13,
+      "funded": 10,
       "programs": [
-        "p02",
-        "p12"
+        "p04",
+        "p03"
       ]
     },
     {
@@ -650,11 +752,11 @@ const DATA = {
       "name": "Partner integrations",
       "okr": "O3 KR2: 12 certified partner integrations",
       "priority": 6,
-      "demand": 12,
-      "funded": 9,
+      "demand": 17,
+      "funded": 17,
       "programs": [
-        "p01",
-        "p17"
+        "p15",
+        "p07"
       ]
     },
     {
@@ -662,35 +764,35 @@ const DATA = {
       "name": "Compliance readiness",
       "okr": "O2 KR2: zero audit findings carried over",
       "priority": 7,
-      "demand": 8,
-      "funded": 8,
+      "demand": 11,
+      "funded": 11,
       "programs": [
-        "p03",
-        "p04"
+        "p12",
+        "p17"
       ]
     }
   ],
   "tigerTeams": [
     {
       "name": "Falcon",
-      "size": 4,
+      "size": 3,
       "mission": "Unblock the data migration path end to end",
       "deployedTo": "New market launch",
-      "until": "2026-12-23"
+      "until": "2026-12-15"
     },
     {
       "name": "Mongoose",
-      "size": 5,
+      "size": 4,
       "mission": "Stabilize staging and the release pipeline",
       "deployedTo": "Platform reliability",
-      "until": "2026-12-24"
+      "until": "2026-12-16"
     },
     {
       "name": "Osprey",
-      "size": 5,
+      "size": 4,
       "mission": "Close the compliance evidence gap before audit",
       "deployedTo": "Compliance readiness",
-      "until": "2026-12-27"
+      "until": "2026-12-26"
     }
   ]
 };

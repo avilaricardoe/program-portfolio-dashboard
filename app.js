@@ -264,6 +264,264 @@ function renderRisks() {
   $("#risk-list").innerHTML = rows.join("");
 }
 
+/* ---------- Operations ---------- */
+
+const DAY = 86400000;
+const days = (a, b) => Math.round((new Date(b) - new Date(a)) / DAY);
+const STATUS_COLOR = { on_track: "#3fb57d", at_risk: "#e0a83a",
+  off_track: "#e05c4f" };
+const PALETTE = ["#5aa7e8", "#3fb57d", "#e0a83a", "#e05c4f", "#9b7fe8",
+  "#4fc3c8", "#e884b5", "#8fa3b8"];
+
+function finHealth() {
+  const planned = DATA.programs.reduce((s, p) => s + p.budgetK, 0);
+  const spent = DATA.programs.reduce((s, p) => s + p.spentK, 0);
+  const util = Math.round((spent / planned) * 100);
+  const money = (k) => "$" + (k / 1000).toFixed(2) + "M";
+  const tone = util > 100 ? "bad" : util > 90 ? "warn" : "";
+  $("#fin-health").innerHTML = `
+    <div class="fin-row"><div class="l">Total planned budget</div>
+      <div class="v">${money(planned)}</div>
+      <div class="bar"><div class="fill" style="width:100%"></div></div></div>
+    <div class="fin-row"><div class="l">Total actual spend</div>
+      <div class="v">${money(spent)}</div>
+      <div class="bar"><div class="fill"
+        style="width:${Math.min(100, (spent / planned) * 100)}%"></div></div></div>
+    <div class="fin-row ${tone}"><div class="l">Budget utilization</div>
+      <div class="v">${util}%</div>
+      <div class="bar"><div class="fill"
+        style="width:${Math.min(100, util)}%"></div></div></div>`;
+}
+
+function gantt() {
+  const progs = [...DATA.programs]
+    .sort((a, b) => new Date(a.start) - new Date(b.start));
+  const min = Math.min(...progs.map((p) => +new Date(p.start)));
+  const max = Math.max(...progs.map((p) => +new Date(p.end)));
+  const W = 940, L = 76, R = 10, ROW = 17, TOP = 18;
+  const H = TOP + progs.length * ROW + 8;
+  const x = (t) => L + ((t - min) / (max - min)) * (W - L - R);
+  let out = "";
+  const tick = new Date(min);
+  tick.setDate(1);
+  for (let d = new Date(tick); +d <= max; d.setMonth(d.getMonth() + 1)) {
+    const px = x(+d);
+    if (px < L) continue;
+    out += `<line x1="${px}" y1="${TOP - 4}" x2="${px}" y2="${H - 4}"
+      stroke="var(--line)" stroke-width="1"/>
+      <text class="svg-label" x="${px + 3}" y="${TOP - 8}">
+      ${d.toLocaleString("en", { month: "short" })}</text>`;
+  }
+  progs.forEach((p, i) => {
+    const y = TOP + i * ROW;
+    out += `<text class="svg-name" x="0" y="${y + 10}">${p.name}</text>
+      <rect x="${x(+new Date(p.start))}" y="${y + 2}"
+        width="${Math.max(4, x(+new Date(p.end)) - x(+new Date(p.start)))}"
+        height="10" rx="4" fill="${STATUS_COLOR[p.status]}" opacity="0.85">
+        <title>${p.name}: ${p.start} to ${p.end}</title></rect>`;
+  });
+  const today = x(+new Date(DATA.asOf));
+  out += `<line x1="${today}" y1="${TOP - 4}" x2="${today}" y2="${H - 4}"
+    stroke="#e8edf3" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text class="svg-label" x="${today + 4}" y="${H - 6}">today</text>`;
+  $("#ops-gantt").innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="Delivery timeline">${out}</svg>`;
+}
+
+function daysChart() {
+  const progs = DATA.programs;
+  const W = 460, H = 170, B = 26, L = 30;
+  const max = Math.max(...progs.map((p) => days(p.start, p.end)));
+  const bw = (W - L) / progs.length - 4;
+  let out = "";
+  [0, Math.round(max / 2), max].forEach((v) => {
+    const y = H - B - (v / max) * (H - B - 12);
+    out += `<text class="svg-label" x="0" y="${y + 3}">${v}</text>
+      <line x1="${L - 4}" y1="${y}" x2="${W}" y2="${y}"
+      stroke="var(--line)" stroke-width="0.5"/>`;
+  });
+  progs.forEach((p, i) => {
+    const d = days(p.start, p.end);
+    const h = (d / max) * (H - B - 12);
+    const px = L + i * ((W - L) / progs.length);
+    out += `<rect x="${px}" y="${H - B - h}" width="${bw}" height="${h}"
+      rx="2.5" fill="${STATUS_COLOR[p.status]}" opacity="0.85">
+      <title>${p.name}: ${d} days</title></rect>
+      <text class="svg-label" x="${px + bw / 2}" y="${H - B + 11}"
+        text-anchor="middle" transform="rotate(38 ${px + bw / 2} ${H - B + 11})"
+        >${p.name.slice(0, 4)}</text>`;
+  });
+  $("#ops-days").innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="Days per program">${out}</svg>`;
+}
+
+function pie() {
+  const sorted = [...DATA.programs].sort((a, b) => b.allocated - a.allocated);
+  const top = sorted.slice(0, 7).map((p) => [p.name, p.allocated]);
+  const rest = sorted.slice(7).reduce((s, p) => s + p.allocated, 0);
+  if (rest) top.push(["Other", rest]);
+  const total = top.reduce((s, [, v]) => s + v, 0);
+  let angle = -Math.PI / 2, out = "";
+  const arcs = top.map(([name, v], i) => {
+    const a0 = angle, a1 = angle + (v / total) * 2 * Math.PI;
+    angle = a1;
+    const big = a1 - a0 > Math.PI ? 1 : 0;
+    const p0 = [75 + 70 * Math.cos(a0), 75 + 70 * Math.sin(a0)];
+    const p1 = [75 + 70 * Math.cos(a1), 75 + 70 * Math.sin(a1)];
+    return `<path d="M75,75 L${p0[0].toFixed(1)},${p0[1].toFixed(1)}
+      A70,70 0 ${big} 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)} Z"
+      fill="${PALETTE[i % PALETTE.length]}" opacity="0.9"
+      stroke="var(--panel)" stroke-width="1.5">
+      <title>${name}: ${v} engineers</title></path>`;
+  });
+  const legend = top.map(([name, v], i) =>
+    `<div><span class="sw" style="background:${PALETTE[i % PALETTE.length]}">
+      </span><b>${v}</b> <span class="ln">${name}</span></div>`).join("");
+  $("#ops-pie").innerHTML = `<div class="pie-wrap">
+    <svg viewBox="0 0 150 150" role="img"
+      aria-label="Engineers per program">${arcs.join("")}</svg>
+    <div class="pie-legend legend">${legend}</div></div>`;
+}
+
+function finBars() {
+  const progs = [...DATA.programs].sort((a, b) => b.budgetK - a.budgetK);
+  const rows = progs.slice(0, 8).map((p) => {
+    const over = p.spentK > p.budgetK;
+    const w = Math.min(100, (p.spentK / p.budgetK) * 100);
+    return `<div class="hbar mini-bar ${over ? "gapped" : ""}">
+      <div class="lbl"><b>${p.name}</b>
+        <span>${p.spentK} of ${p.budgetK}</span></div>
+      <div class="track"><div class="demand" style="width:100%"></div>
+        <div class="funded ${over ? "" : ""}"
+          style="width:${w}%; background:${over ? "var(--bad)" : "var(--accent)"}">
+        </div></div></div>`;
+  });
+  $("#ops-fin").innerHTML = `<div class="hbar-list">${rows.join("")}</div>`;
+}
+
+function riskBars() {
+  const score = (id) => DATA.risks
+    .filter((r) => r.program === id && r.status === "open")
+    .reduce((s, r) => s + r.severity * r.likelihood, 0);
+  const rows = DATA.programs
+    .map((p) => [p.name, score(p.id)])
+    .filter(([, s]) => s > 0)
+    .sort((a, b) => b[1] - a[1]);
+  const max = Math.max(...rows.map(([, s]) => s));
+  const total = rows.reduce((s, [, v]) => s + v, 0);
+  const html = rows.map(([name, s]) => `<div class="hbar mini-bar">
+    <div class="lbl"><b>${name}</b><span>${s}</span></div>
+    <div class="track"><div class="funded"
+      style="width:${(s / max) * 100}%;
+      background:${s >= 15 ? "var(--bad)" : s >= 8 ? "var(--warn)" : "var(--good)"}">
+    </div></div></div>`);
+  $("#ops-risk").innerHTML = `<div class="hbar-list">${html.join("")}
+    <div class="lbl" style="margin-top:4px"><b>Portfolio risk total</b>
+      <span>${total}</span></div></div>`;
+}
+
+function actionBars() {
+  const rows = [...DATA.programs]
+    .sort((a, b) => (b.actionsOpen + b.actionsPending) -
+      (a.actionsOpen + a.actionsPending))
+    .slice(0, 8);
+  const max = Math.max(...rows.map((p) => p.actionsOpen + p.actionsPending));
+  const openTotal = DATA.programs.reduce((s, p) => s + p.actionsOpen, 0);
+  const pendTotal = DATA.programs.reduce((s, p) => s + p.actionsPending, 0);
+  const html = rows.map((p) => `<div class="hbar mini-bar">
+    <div class="lbl"><b>${p.name}</b>
+      <span>${p.actionsOpen} open, ${p.actionsPending} pending</span></div>
+    <div class="track">
+      <div class="demand" style="width:${((p.actionsOpen + p.actionsPending) / max) * 100}%;
+        background:var(--warn); opacity:0.55"></div>
+      <div class="funded" style="width:${(p.actionsOpen / max) * 100}%"></div>
+    </div></div>`);
+  $("#ops-actions").innerHTML = `<div class="hbar-list">${html.join("")}
+    <div class="lbl" style="margin-top:4px">
+      <b>Portfolio total</b><span>${openTotal} open, ${pendTotal} pending</span>
+    </div></div>`;
+}
+
+function renderOps() {
+  finHealth();
+  gantt();
+  daysChart();
+  pie();
+  finBars();
+  riskBars();
+  actionBars();
+}
+
+/* ---------- Data table ---------- */
+
+let sortKey = "name", sortDir = 1;
+
+function pctComplete(p) {
+  const total = days(p.start, p.end);
+  const done = days(p.start, DATA.asOf);
+  return Math.max(2, Math.min(98, Math.round((done / total) * 100)));
+}
+
+const COLS = [
+  ["name", "Program", false],
+  ["status", "Status", false],
+  ["owner", "Owner", false],
+  ["phase", "Phase", false],
+  ["start", "Start", false],
+  ["end", "End", false],
+  ["days", "Days", true],
+  ["pct", "% done", true],
+  ["allocated", "Eng", true],
+  ["budgetK", "Budget $K", true],
+  ["spentK", "Spent $K", true],
+  ["remainK", "Remaining $K", true],
+  ["risk", "Risk", true],
+];
+
+function tableRows() {
+  return DATA.programs.map((p) => ({
+    ...p,
+    days: days(p.start, p.end),
+    pct: pctComplete(p),
+    remainK: p.budgetK - p.spentK,
+    risk: DATA.risks.filter((r) => r.program === p.id && r.status === "open")
+      .reduce((s, r) => s + r.severity * r.likelihood, 0),
+  }));
+}
+
+function renderTable() {
+  const rows = tableRows().sort((a, b) => {
+    const av = a[sortKey], bv = b[sortKey];
+    return (typeof av === "number" ? av - bv : String(av).localeCompare(bv))
+      * sortDir;
+  });
+  const head = COLS.map(([k, label, num]) =>
+    `<th class="${num ? "num" : ""} ${k === sortKey ? "sorted" : ""}"
+      data-key="${k}">${label}</th>`).join("");
+  const body = rows.map((p) => `<tr>
+    <td><strong>${p.name}</strong></td>
+    <td><span class="badge ${p.status}">${STATUS_LABEL[p.status]}</span></td>
+    <td>${p.owner}</td><td>${p.phase}</td>
+    <td>${p.start}</td><td>${p.end}</td>
+    <td class="num">${p.days}</td><td class="num">${p.pct}%</td>
+    <td class="num">${p.allocated}</td>
+    <td class="num">${p.budgetK}</td>
+    <td class="num ${p.spentK > p.budgetK ? "over" : ""}">${p.spentK}</td>
+    <td class="num ${p.remainK < 0 ? "over" : ""}">${p.remainK}</td>
+    <td class="num">${p.risk}</td></tr>`).join("");
+  $("#data-table").innerHTML =
+    `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
+  document.querySelectorAll("#data-table th").forEach((th) =>
+    th.addEventListener("click", () => {
+      const k = th.dataset.key;
+      sortDir = k === sortKey ? -sortDir : 1;
+      sortKey = k;
+      renderTable();
+    }));
+}
+
 /* ---------- Drawer ---------- */
 
 function openDrawer(id) {
@@ -305,6 +563,8 @@ renderKpis();
 renderCharts();
 renderDemand();
 renderPrograms();
+renderOps();
+renderTable();
 renderAllocation();
 renderDeps();
 renderRisks();

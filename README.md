@@ -13,6 +13,8 @@ A portfolio view earns its place by answering the four questions leadership actu
 - **Allocation**: who is stretched. Allocated versus capacity per team, with over-allocation flagged before it becomes a slip.
 - **Dependencies**: what is blocked on whom. Cross-program dependencies with the blocked ones first and the need-by date visible.
 - **Risks**: what could hurt us. A severity-by-likelihood matrix and the register behind it.
+- **Operations**: the delivery review board. Financial health (planned budget, spend to date, utilization), a delivery timeline with a today line, days per program, a resource allocation pie, per-program financials, risk totals, and open versus pending actions.
+- **Data**: the sortable grid behind every chart, budget to risk score, because someone in the room always wants the numbers themselves.
 
 Click any program for its detail: milestones, its dependencies in both directions, and its open risks.
 

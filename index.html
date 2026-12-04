@@ -30,6 +30,8 @@
   <button class="tab" data-tab="allocation" role="tab" aria-selected="false">Allocation</button>
   <button class="tab" data-tab="deps" role="tab" aria-selected="false">Dependencies</button>
   <button class="tab" data-tab="risks" role="tab" aria-selected="false">Risks</button>
+  <button class="tab" data-tab="ops" role="tab" aria-selected="false">Operations</button>
+  <button class="tab" data-tab="data" role="tab" aria-selected="false">Data</button>
 </nav>
 
 <main>
@@ -73,6 +75,22 @@
       </div>
       <div id="risk-list" class="risk-list"></div>
     </div>
+  </section>
+  <section id="view-ops" class="view hidden" aria-label="Operations">
+    <div id="fin-health" class="fin-health"></div>
+    <div class="ops-grid">
+      <div class="panel wide"><h3>Delivery timeline</h3><div id="ops-gantt"></div></div>
+      <div class="panel"><h3>Days per program</h3><div id="ops-days"></div></div>
+      <div class="panel"><h3>Resource allocation</h3><div id="ops-pie"></div></div>
+      <div class="panel"><h3>Program financials, $K</h3><div id="ops-fin"></div></div>
+      <div class="panel"><h3>Risk analysis</h3><div id="ops-risk"></div></div>
+      <div class="panel"><h3>Open and pending actions</h3><div id="ops-actions"></div></div>
+    </div>
+  </section>
+
+  <section id="view-data" class="view hidden" aria-label="Project data">
+    <p class="viewnote">The full grid behind every chart. Click a column header to sort.</p>
+    <div class="tablewrap"><table id="data-table"></table></div>
   </section>
 </main>
 

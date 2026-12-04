@@ -62,6 +62,17 @@ for i, name in enumerate(NAMES):
     status = statuses[i]
     capacity = random.randint(3, 7)
     allocated = capacity + random.choice([-1, 0, 0, 0, 1, 2])
+    start_month = random.randint(7, 11)
+    start = f"2026-{start_month:02d}-{random.randint(1, 28):02d}"
+    duration = random.randint(45, 160)
+    end_month = start_month + max(2, duration // 30)
+    end_year = 2026 + (1 if end_month > 12 else 0)
+    end_month = end_month if end_month <= 12 else end_month - 12
+    end = f"{end_year}-{end_month:02d}-{random.randint(1, 28):02d}"
+    budget = random.randint(150, 900)
+    elapsed_share = random.uniform(0.35, 0.85)
+    overrun = 1.15 if status == "off_track" and random.random() < 0.7 else 1.0
+    spent = round(budget * elapsed_share * overrun)
     programs.append({
         "id": f"p{i+1:02d}",
         "name": name,
@@ -73,6 +84,12 @@ for i, name in enumerate(NAMES):
         "allocated": max(2, allocated),
         "milestone": random.choice(MILESTONES),
         "milestoneDue": f"2026-12-{random.randint(8, 31):02d}",
+        "start": start,
+        "end": end,
+        "budgetK": budget,
+        "spentK": spent,
+        "actionsOpen": random.randint(2, 14),
+        "actionsPending": random.randint(1, 8),
     })
 
 deps = []
