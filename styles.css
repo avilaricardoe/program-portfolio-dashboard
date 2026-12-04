@@ -237,6 +237,43 @@ main { padding: 18px clamp(16px, 4vw, 40px) 30px; }
 
 .bench { color: var(--muted); font-size: 0.75rem; margin-top: 8px; }
 
+.pipe-list { margin-bottom: 10px; }
+.pipe-card .wsjf {
+  font-family: "IBM Plex Mono", monospace; font-weight: 700;
+  font-size: 1.25rem; color: var(--accent);
+}
+.pipe-card .rubric { display: flex; gap: 5px; margin: 8px 0; flex-wrap: wrap; }
+.rubric span {
+  font-size: 0.72rem; font-family: "IBM Plex Mono", monospace;
+  background: var(--panel-2); border-radius: 5px; padding: 3px 7px;
+  color: var(--muted);
+}
+.rubric span b { color: var(--text); }
+.statechip { font-size: 0.72rem; font-weight: 600; padding: 2px 9px;
+  border-radius: 999px; white-space: nowrap; }
+.statechip.ready { background: #15301f; color: var(--good); }
+.statechip.awaiting_funding { background: #33270f; color: var(--warn); }
+.statechip.awaiting_dependency { background: #341713; color: var(--bad); }
+
+#team-grid { border-collapse: collapse; width: 100%; min-width: 760px;
+  font-size: 0.82rem; }
+#team-grid th, #team-grid td {
+  padding: 9px 10px; border-bottom: 1px solid var(--line);
+  text-align: center; white-space: nowrap;
+}
+#team-grid th { color: var(--muted); font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.04em; }
+#team-grid th .when { display: block; text-transform: none;
+  font-family: "IBM Plex Mono", monospace; letter-spacing: 0;
+  margin-top: 2px; }
+#team-grid td:first-child, #team-grid th:first-child {
+  text-align: left; font-weight: 600; color: var(--text); }
+#team-grid tr:last-child td { border-bottom: none; }
+.need { display: inline-block; min-width: 52px; font-size: 0.7rem;
+  font-weight: 600; border-radius: 999px; padding: 2px 8px; }
+.need.build { background: rgba(90, 167, 232, 0.18); color: var(--accent); }
+.need.review { background: var(--panel-2); color: var(--muted); }
+
 .tablewrap { overflow-x: auto; border: 1px solid var(--line);
   border-radius: var(--radius); background: var(--panel); }
 #data-table { border-collapse: collapse; width: 100%; min-width: 860px;

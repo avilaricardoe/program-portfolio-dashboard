@@ -1016,5 +1016,168 @@ const DATA = {
       "deployedTo": "Compliance readiness",
       "until": "2026-12-25"
     }
+  ],
+  "supportTeams": [
+    "Platform",
+    "Security",
+    "Data",
+    "SRE",
+    "Docs",
+    "Support"
+  ],
+  "pipeline": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "name": "Billing v2 rollout",
+      "wsjf": 7.7,
+      "bv": 9,
+      "tc": 8,
+      "rr": 6,
+      "size": 3,
+      "state": "ready",
+      "sponsor": "Customer self-serve",
+      "plannedStart": "2027-01",
+      "durationWks": 11,
+      "teamNeeds": {
+        "Security": "build",
+        "Data": "build",
+        "Docs": "build",
+        "Support": "build"
+      }
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "name": "Enterprise SSO",
+      "wsjf": 7.3,
+      "bv": 8,
+      "tc": 7,
+      "rr": 7,
+      "size": 3,
+      "state": "ready",
+      "sponsor": "Churn reduction",
+      "plannedStart": "2027-02",
+      "durationWks": 15,
+      "teamNeeds": {
+        "Platform": "build",
+        "Security": "review",
+        "Data": "build",
+        "Docs": "review"
+      }
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "name": "Vendor consolidation",
+      "wsjf": 5.3,
+      "bv": 5,
+      "tc": 6,
+      "rr": 5,
+      "size": 3,
+      "state": "ready",
+      "sponsor": "Platform reliability",
+      "plannedStart": "2027-03",
+      "durationWks": 18,
+      "teamNeeds": {
+        "Security": "review",
+        "Docs": "review",
+        "Support": "review"
+      }
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "name": "Region two launch",
+      "wsjf": 3.8,
+      "bv": 9,
+      "tc": 6,
+      "rr": 4,
+      "size": 5,
+      "state": "ready",
+      "sponsor": "New market launch",
+      "plannedStart": "2027-04",
+      "durationWks": 13,
+      "teamNeeds": {
+        "Platform": "build",
+        "Security": "review",
+        "Data": "review",
+        "SRE": "build",
+        "Support": "review"
+      }
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "name": "Warehouse migration",
+      "wsjf": 2.6,
+      "bv": 7,
+      "tc": 5,
+      "rr": 9,
+      "size": 8,
+      "state": "awaiting_funding",
+      "sponsor": "Unit cost down",
+      "plannedStart": "2027-05",
+      "durationWks": 18,
+      "teamNeeds": {
+        "Security": "review",
+        "Docs": "review"
+      }
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "name": "Mobile app beta",
+      "wsjf": 2.6,
+      "bv": 6,
+      "tc": 4,
+      "rr": 3,
+      "size": 5,
+      "state": "awaiting_dependency",
+      "sponsor": "Partner integrations",
+      "plannedStart": "2027-06",
+      "durationWks": 18,
+      "teamNeeds": {
+        "Security": "build"
+      }
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "name": "Zero-trust rollout",
+      "wsjf": 2.2,
+      "bv": 4,
+      "tc": 5,
+      "rr": 9,
+      "size": 8,
+      "state": "awaiting_funding",
+      "sponsor": "Compliance readiness",
+      "plannedStart": "2027-07",
+      "durationWks": 16,
+      "teamNeeds": {
+        "Platform": "build",
+        "Security": "review",
+        "Docs": "build",
+        "Support": "review"
+      }
+    },
+    {
+      "id": "q08",
+      "rank": 8,
+      "name": "Support assistant",
+      "wsjf": 2.2,
+      "bv": 6,
+      "tc": 3,
+      "rr": 2,
+      "size": 5,
+      "state": "ready",
+      "sponsor": "Customer self-serve",
+      "plannedStart": "2027-08",
+      "durationWks": 14,
+      "teamNeeds": {
+        "Platform": "build",
+        "SRE": "build"
+      }
+    }
   ]
 };

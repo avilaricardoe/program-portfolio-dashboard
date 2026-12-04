@@ -27,6 +27,7 @@
 <nav class="tabs" role="tablist" aria-label="Views">
   <button class="tab active" data-tab="exec" role="tab" aria-selected="true">Executive</button>
   <button class="tab" data-tab="delivery" role="tab" aria-selected="false">Delivery</button>
+  <button class="tab" data-tab="runway" role="tab" aria-selected="false">Runway</button>
   <button class="tab" data-tab="programs" role="tab" aria-selected="false">Programs</button>
   <button class="tab" data-tab="demand" role="tab" aria-selected="false">Demand</button>
   <button class="tab" data-tab="allocation" role="tab" aria-selected="false">Allocation</button>
@@ -49,8 +50,19 @@
         <h3 class="subhead" style="margin-top:4px">Decisions needed</h3>
         <p class="viewnote">What this portfolio is waiting on leadership for.</p>
         <div id="decision-list" class="decision-list"></div>
+        <h3 class="subhead">Up next</h3>
+        <p class="viewnote">The top of the ranked queue. The full rubric and the team line of sight live on the Runway tab.</p>
+        <div id="upnext" class="decision-list"></div>
       </div>
     </div>
+  </section>
+
+  <section id="view-runway" class="view hidden" aria-label="Runway">
+    <p class="viewnote">What starts next, in scored order, so no team is surprised by a kickoff. Ranking uses WSJF: cost of delay (business value, time criticality, and risk reduction, each 1 to 10) divided by relative job size. The component scores stay visible, because a rank you can argue with is a rank people trust.</p>
+    <div id="runway-queue" class="exec-cards pipe-list"></div>
+    <h3 class="subhead">Team line of sight</h3>
+    <p class="viewnote">Read your team's row and you know what is coming for you and when. Build means committed delivery work; review means consultation and sign-off.</p>
+    <div class="tablewrap"><table id="team-grid"></table></div>
   </section>
 
   <section id="view-delivery" class="view hidden" aria-label="Delivery">

@@ -319,6 +319,61 @@ function renderExec() {
       <span class="kind">${kind}</span>${text}</div>`).join("");
 }
 
+/* ---------- Runway ---------- */
+
+const PIPE_STATE = { ready: "Ready", awaiting_funding: "Awaiting funding",
+  awaiting_dependency: "Awaiting dependency" };
+
+function monthLabel(ym) {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(y, m - 1, 1)
+    .toLocaleString("en", { month: "short", year: "2-digit" })
+    .replace(" ", " '");
+}
+
+function renderRunway() {
+  const queue = [...DATA.pipeline].sort((a, b) => a.rank - b.rank);
+  $("#runway-queue").innerHTML = queue.map((q) => `
+    <div class="exec-card pipe-card">
+      <div class="row1"><h4>${q.rank}. ${q.name}</h4>
+        <span class="wsjf">${q.wsjf}</span></div>
+      <div class="okr">supports ${q.sponsor} &middot;
+        starts ${monthLabel(q.plannedStart)} &middot;
+        about ${q.durationWks} weeks</div>
+      <div class="rubric" title="WSJF: (value + time criticality + risk
+        reduction) / job size">
+        <span>value <b>${q.bv}</b></span>
+        <span>urgency <b>${q.tc}</b></span>
+        <span>risk red. <b>${q.rr}</b></span>
+        <span>size <b>${q.size}</b></span>
+      </div>
+      <div class="exec-meta">
+        <span class="statechip ${q.state}">${PIPE_STATE[q.state]}</span>
+        ${Object.entries(q.teamNeeds).map(([t, lvl]) =>
+          `<span>${t}: ${lvl}</span>`).join("")}
+      </div></div>`).join("");
+
+  const queueCols = queue.map((q) =>
+    `<th>${q.name.split(" ")[0]}<span class="when">
+      ${monthLabel(q.plannedStart)}</span></th>`).join("");
+  const rows = DATA.supportTeams.map((team) => {
+    const cells = queue.map((q) => {
+      const lvl = q.teamNeeds[team];
+      return `<td>${lvl ? `<span class="need ${lvl}">${lvl}</span>` : ""}</td>`;
+    }).join("");
+    return `<tr><td>${team}</td>${cells}</tr>`;
+  }).join("");
+  $("#team-grid").innerHTML =
+    `<thead><tr><th>Team</th>${queueCols}</tr></thead>
+     <tbody>${rows}</tbody>`;
+
+  $("#upnext").innerHTML = queue.slice(0, 3).map((q) => `
+    <div class="decision" style="border-left-color: var(--accent)">
+      <span class="kind">rank ${q.rank} &middot; WSJF ${q.wsjf}</span>
+      ${q.name}, starts ${monthLabel(q.plannedStart)},
+      ${PIPE_STATE[q.state].toLowerCase()}</div>`).join("");
+}
+
 /* ---------- Delivery ---------- */
 
 function renderDelivery() {
@@ -692,6 +747,7 @@ $("#as-of").textContent = DATA.asOf;
 renderKpis();
 renderCharts();
 renderExec();
+renderRunway();
 renderDelivery();
 renderDemand();
 renderPrograms();

@@ -179,9 +179,61 @@ for name, mission, target_idx in TIGER_MISSIONS:
         "until": f"2026-12-{random.randint(15, 31):02d}",
     })
 
+SUPPORT_TEAMS = ["Platform", "Security", "Data", "SRE", "Docs", "Support"]
+
+# WSJF rubric: cost of delay (business value + time criticality +
+# risk reduction or enablement, each 1 to 10) divided by job size
+# (relative, Fibonacci). Scored in the quarterly portfolio review.
+PIPELINE = [
+    ("Billing v2 rollout", 9, 8, 6, 3, "ready"),
+    ("Enterprise SSO", 8, 7, 7, 3, "ready"),
+    ("Warehouse migration", 7, 5, 9, 8, "awaiting_funding"),
+    ("Region two launch", 9, 6, 4, 5, "ready"),
+    ("Mobile app beta", 6, 4, 3, 5, "awaiting_dependency"),
+    ("Vendor consolidation", 5, 6, 5, 3, "ready"),
+    ("Zero-trust rollout", 4, 5, 9, 8, "awaiting_funding"),
+    ("Support assistant", 6, 3, 2, 5, "ready"),
+]
+
+NEED_LEVELS = ["build", "review", None, None]
+scored = []
+for name, bv, tc, rr, size, state in PIPELINE:
+    scored.append((round((bv + tc + rr) / size, 1), name, bv, tc, rr,
+                   size, state))
+scored.sort(reverse=True)
+
+pipeline = []
+month_cursor = 0
+for rank, (wsjf, name, bv, tc, rr, size, state) in enumerate(scored, 1):
+    month_cursor += random.choice([0, 1, 1])
+    start_month = 1 + month_cursor  # January 2027 onward
+    needs = {}
+    for team in SUPPORT_TEAMS:
+        level = random.choice(NEED_LEVELS)
+        if level:
+            needs[team] = level
+    if not needs:
+        needs[random.choice(SUPPORT_TEAMS)] = "review"
+    pipeline.append({
+        "id": f"q{rank:02d}",
+        "rank": rank,
+        "name": name,
+        "wsjf": wsjf,
+        "bv": bv,
+        "tc": tc,
+        "rr": rr,
+        "size": size,
+        "state": state,
+        "sponsor": initiatives[(rank - 1) % len(initiatives)]["name"],
+        "plannedStart": f"2027-{start_month:02d}",
+        "durationWks": random.randint(6, 18),
+        "teamNeeds": needs,
+    })
+
 data = {"asOf": "2026-12-05", "programs": programs, "deps": deps,
         "risks": risks, "initiatives": initiatives,
-        "tigerTeams": tiger_teams}
+        "tigerTeams": tiger_teams, "supportTeams": SUPPORT_TEAMS,
+        "pipeline": pipeline}
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root, "data.js")
@@ -192,4 +244,4 @@ with open(out, "w", encoding="utf-8") as f:
     f.write(";\n")
 print(f"wrote {out}: {len(programs)} programs, {len(deps)} deps, "
       f"{len(risks)} risks, {len(initiatives)} initiatives, "
-      f"{len(tiger_teams)} tiger teams")
+      f"{len(tiger_teams)} tiger teams, {len(pipeline)} queued")
