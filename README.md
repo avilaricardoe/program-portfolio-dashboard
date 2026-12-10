@@ -1,6 +1,6 @@
 # Program Portfolio Dashboard
 
-An executive dashboard for a portfolio of programs: status, staffing, dependencies, and risks in one view. Open [index.html](index.html) and it runs; there is no build step, no framework, and no server.
+An executive dashboard for a portfolio of programs: status, staffing, dependencies, and risks in one view. **[Live demo](https://avilaricardoe.github.io/program-portfolio-dashboard/)**, or open [index.html](index.html) locally; there is no build step, no framework, and no server.
 
 I built the first version of this to run my own portfolio: 17 concurrent programs and 50 to 85 engineers in one view, replacing hand-built spreadsheet roll-ups. It surfaced over-allocation, dependencies, and risks early enough to rebalance before delivery slipped, and leadership adopted it as their view too. This is a from-scratch demo of that idea with synthetic data, because the real one belongs to the programs it ran.
 
